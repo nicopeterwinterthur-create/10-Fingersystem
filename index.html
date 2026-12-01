@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#f9dde5">
+<meta name="theme-color" content="#f5e1df">
 <meta name="description" content="Das Zehnfingersystem Schritt für Schritt lernen: 18 Lektionen, Tastengarten, Abzeichen und verteilte Wiederholung.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
@@ -17,26 +17,26 @@
 /* VOICE everyday learning for a teenager, light, warm and playful through a growing garden
    IDEA a rose garden on a typing desk: every lesson is a flower that blooms with practice and wilts when reviews are missed
    PICTURE the live keyboard with lit finger zones; below, the garden of 18 flowers
-   COLOUR beige ground, rosa bands, berry ink; mint as complement, lavender and peach as supporting colours
+   COLOUR classic: cream ground, rosa and pink, beige and light browns, dark brown ink
    TYPE Playfair Display + Mulish, DM Mono for the text to type
    LAYOUT laptop: desk left, plan and lessons right, garden full width; phone: stacked, desk first */
 :root{color-scheme:light;
---bg:#fbf6f0;
---band:#f9dde5;
---card:#ffffff;
---ink:#4a2238;
---mute:#86677a;
---line:#efd9d8;
---rose:#e0507f;
---pink:#f7b6c8;
---sage:#3f9e86;
---mint:#dcf2ea;
---lav:#ece5fb;
---peach:#ffe4d2;
---keybg:#fffdfb;
---bad:#d0283d;
---soil:#ecdccb;
---f0:#f06a95;--f1:#ff9a76;--f2:#f7c45e;--f3:#7ccaa0;--f4:#d8c8cf;--f5:#d8c8cf;--f6:#5fc0c0;--f7:#9a8cf0;--f8:#c084e0;--f9:#e86ab8}
+--bg:#fbf6ef;
+--band:#f5e1df;
+--card:#fffdf9;
+--ink:#4a3230;
+--mute:#8a6f66;
+--line:#ecdcd2;
+--rose:#c4567a;
+--pink:#efbcc8;
+--sage:#a2714c;
+--mint:#f3e7d8;
+--lav:#f8e6ea;
+--peach:#f1e2cf;
+--keybg:#fffdf9;
+--bad:#c3343f;
+--soil:#e3cdb6;
+--f0:#d9708f;--f1:#ecaebd;--f2:#e2c29a;--f3:#c4946e;--f4:#e2d6cc;--f5:#e2d6cc;--f6:#b0805e;--f7:#d6b48a;--f8:#e39fb2;--f9:#c9607f}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 body{background:var(--bg);color:var(--ink);font:16px/1.55 Mulish,system-ui,sans-serif;margin:0;overflow-x:clip}
@@ -88,7 +88,7 @@ main{padding-block:24px 48px}
 .prog{height:6px;border-radius:3px;background:var(--line);margin-top:10px;overflow:hidden}
 .prog i{display:block;height:100%;width:0;background:var(--rose);transition:width .15s}
 .arena{height:320px;position:relative;background:linear-gradient(var(--bg),color-mix(in srgb,var(--mint) 70%,var(--bg)));overflow:hidden}
-.arena .ground{position:absolute;left:0;right:0;bottom:0;height:22px;background:var(--sage);opacity:.35}
+.arena .ground{position:absolute;left:0;right:0;bottom:0;height:22px;background:var(--soil)}
 .arena .w{position:absolute;font:500 clamp(17px,2vw,22px) "DM Mono",monospace;padding:4px 12px 4px 26px;border-radius:999px;background:var(--card);border:1.5px solid var(--pink);white-space:nowrap;transform:translateX(-50%)}
 .arena .w::before{content:"";position:absolute;left:8px;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:60% 0 60% 0;background:var(--rose)}
 .arena .w b{color:var(--rose)}
@@ -136,7 +136,7 @@ main{padding-block:24px 48px}
 .plan button:disabled{cursor:default}
 .plan small{color:var(--mute);font-size:13px}
 .plan .done{background:var(--mint);border-color:var(--sage)}
-.plan .game{background:var(--lav);border-color:#c9b8f2}
+.plan .game{background:var(--lav);border-color:var(--pink)}
 .lessons{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:4px;max-height:470px;overflow:auto}
 .lessons button{width:100%;display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:8px;align-items:center;text-align:left;border:0;background:none;border-radius:10px;padding:7px 8px;min-height:40px}
 .lessons button:hover{background:var(--band)}
@@ -379,7 +379,7 @@ let toastT;
 function toast(msg){const t=$('toast');t.textContent=msg;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>t.hidden=true,3200)}
 function petals(n){
   if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  const cols=['#e8507e','#f7a8c4','#f28b6d','#7fbf8f','#d65fae'];
+  const cols=['#d9708f','#efbcc8','#c4567a','#e2c29a','#c4946e'];
   for(let i=0;i<n;i++){const p=document.createElement('div');p.className='petal';const d=2+Math.random()*2.5;
     p.style.cssText='left:'+Math.random()*100+'vw;background:'+rnd(cols)+';animation-duration:'+d+'s;animation-delay:'+Math.random()*.6+'s;--dx:'+(Math.random()*160-80)+'px;--r:'+(Math.random()*720-360)+'deg';
     document.body.appendChild(p);setTimeout(()=>p.remove(),(d+1)*1000)}
@@ -628,19 +628,19 @@ function endGame(){
 function firstOpen(){for(let i=0;i<LESSONS.length;i++)if(!(S.lessons[i]&&S.lessons[i].stars))return i;return LESSONS.length-1}
 function dueList(){const t=dayKey();return Object.entries(S.lessons).filter(([,r])=>r.stars&&r.due&&r.due<=t).sort((a,b)=>a[1].due<b[1].due?-1:1).map(([i])=>+i)}
 function weakList(){return Object.entries(S.keys).filter(([,s])=>s[0]+s[1]>=8&&s[1]>0).map(([k,s])=>[k,s[1]/(s[0]+s[1]),s[1]]).sort((a,b)=>b[1]-a[1])}
-const PET=['#f06a95','#ff9a76','#c084e0','#f7b6c8','#9a8cf0','#e86ab8'];
+const PET=['#d9708f','#efbcc8','#c4567a','#e8a7b6','#d6a27c','#e58aa5'];
 function flower(i){
   const r=S.lessons[i],t=dayKey();
   let body;
   if(!r||!r.runs){body='<ellipse cx="30" cy="84" rx="16" ry="6" fill="var(--soil)"/><ellipse cx="30" cy="82" rx="3" ry="2.2" fill="#a07a5f"/>';}
-  else if(!r.stars){body='<path d="M30 86 C30 72 31 64 30 56" stroke="#5f9f7d" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M30 72 q-10 -2 -12 -10 q9 0 12 8z" fill="#7fbf8f"/><ellipse cx="30" cy="50" rx="6" ry="9" fill="'+PET[i%6]+'" opacity=".85"/><path d="M24 54 q6 6 12 0 l-2 6 h-8z" fill="#7fbf8f"/>';}
+  else if(!r.stars){body='<path d="M30 86 C30 72 31 64 30 56" stroke="#8b9a6b" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M30 72 q-10 -2 -12 -10 q9 0 12 8z" fill="#a3b083"/><ellipse cx="30" cy="50" rx="6" ry="9" fill="'+PET[i%6]+'" opacity=".85"/><path d="M24 54 q6 6 12 0 l-2 6 h-8z" fill="#a3b083"/>';}
   else{
     const over=r.due?daysBetween(r.due,t):-1,wilt=over>=3,due=over>=0&&!wilt,sc=.62+.09*(r.reps||1),col=PET[i%6],n=5+r.stars;
     let pet='';for(let k=0;k<n;k++)pet+='<ellipse cx="0" cy="-10" rx="5.5" ry="10" fill="'+col+'" transform="rotate('+(360/n*k)+')"/>';
     for(let k=0;k<n;k++)pet+='<ellipse cx="0" cy="-6" rx="3" ry="6" fill="#fff" opacity=".28" transform="rotate('+(360/n*k+180/n)+')"/>';
-    body='<path d="M30 86 C30 70 '+(wilt?'34 58 38 50':'31 52 30 38')+'" stroke="#5f9f7d" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M30 74 q-12 -2 -14 -11 q10 0 14 9z" fill="#7fbf8f"/><path d="M30 66 q12 -3 13 -11 q-10 1 -13 9z" fill="#6aae84"/>'+
+    body='<path d="M30 86 C30 70 '+(wilt?'34 58 38 50':'31 52 30 38')+'" stroke="#8b9a6b" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M30 74 q-12 -2 -14 -11 q10 0 14 9z" fill="#a3b083"/><path d="M30 66 q12 -3 13 -11 q-10 1 -13 9z" fill="#95a477"/>'+
       '<g transform="translate('+(wilt?40:30)+' '+(wilt?48:34)+') rotate('+(wilt?60:0)+') scale('+sc+')" opacity="'+(wilt?.55:1)+'">'+pet+'<circle r="5.5" fill="#f6c453"/><circle r="2.5" cx="-1" cy="-1" fill="#fff" opacity=".5"/></g>'+
-      (due?'<path d="M50 6 q5 7 0 11 q-5 -4 0 -11z" fill="#5fb3a8"/>':'');
+      (due?'<path d="M50 6 q5 7 0 11 q-5 -4 0 -11z" fill="#c4946e"/>':'');
   }
   return '<button class="fl" data-i="'+i+'" title="'+esc('Lektion '+(i+1)+': '+LESSONS[i].t)+'"><svg viewBox="0 0 60 92" aria-hidden="true">'+body+'</svg><span>'+(i+1)+'</span></button>';
 }
