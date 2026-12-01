@@ -13,6 +13,7 @@ Eine Web-App, mit der man das Zehnfingersystem auf einer QWERTZ-Tastatur (Deutsc
 - **Fehlerstatistik pro Taste**, Fehlerkarte auf der Tastatur und Training mit den Problemtasten
 - **Übungskalender** der letzten zwölf Wochen, Tagesziel von 10 Minuten und Serie in Tagen
 - **Blindmodus**: Tastenbeschriftung ausblenden
+- **Töne**: dezenter Tastenklick, tiefer Doppelton bei Fehlern, kleine Melodie bei Erfolgen (im Browser erzeugt, abschaltbar)
 
 ## Benutzung
 
