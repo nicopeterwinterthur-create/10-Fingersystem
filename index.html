@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Zehnfinger-Lehrgang</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Mulish:wght@400;600;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning, warm and encouraging
+   IDEA a rose-tinted typing desk: the keyboard with every finger's zone coloured, plus a lesson diary
+   PICTURE the live keyboard and two stylised hands that light the finger to use next
+   COLOUR blush ground, plum ink, rose and pink lead, sage and mint as complement
+   TYPE Playfair Display + Mulish, DM Mono for the text to type
+   LAYOUT laptop: practice desk left, day plan and lessons right; phone: stacked, desk first */
+:root{color-scheme:light dark;
+--bg:light-dark(#fff8fa,#1c1218);
+--band:light-dark(#fbe3ec,#2a1822);
+--card:light-dark(#ffffff,#251720);
+--ink:light-dark(#3a1a2c,#f7e6ee);
+--mute:light-dark(#7d5a6c,#c4a3b4);
+--line:light-dark(#f1cfdc,#43293a);
+--rose:light-dark(#e0457b,#f06a9a);
+--pink:light-dark(#f7a8c4,#b8507a);
+--sage:light-dark(#4f9a7d,#7cc5a6);
+--mint:light-dark(#dff1e8,#1f3a30);
+--keybg:light-dark(#ffffff,#2b1b25);
+--bad:light-dark(#d0283d,#ff6b7d);
+--f0:#e8507e;--f1:#f28b6d;--f2:#f0b45a;--f3:#7fbf8f;--f4:#c8b6c0;--f5:#c8b6c0;--f6:#5fb3a8;--f7:#8f8fe0;--f8:#b07ad1;--f9:#d65fae}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Mulish,system-ui,sans-serif;margin:0;overflow-x:clip}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;letter-spacing:-.01em;line-height:1.1;margin:0}
+h1{font-size:clamp(32px,4.4vw,48px)}
+h2{font-size:26px}
+h3{font-size:19px}
+button{font:inherit;color:inherit;cursor:pointer}
+.wrap{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.inner{max-width:1240px;margin:0 auto}
+header{background:var(--band);padding-block:28px 22px}
+.head{display:flex;flex-wrap:wrap;gap:18px 32px;align-items:flex-end;justify-content:space-between}
+.head p{margin:6px 0 0;color:var(--mute);max-width:46ch}
+.kpis{display:flex;gap:10px;flex-wrap:wrap}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 16px;min-width:108px}
+.kpi b{display:block;font:700 26px/1.1 "Playfair Display",serif;white-space:nowrap}
+.kpi span{font-size:13px;color:var(--mute)}
+.goalbar{height:6px;border-radius:3px;background:var(--line);margin-top:6px;overflow:hidden}
+.goalbar i{display:block;height:100%;background:var(--sage);width:0}
+main{padding-block:24px 48px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;align-items:start}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px}
+.lhead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 20px;align-items:baseline}
+.lnum{color:var(--rose);font-weight:800;font-size:14px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.chip{font:500 15px "DM Mono",monospace;padding:3px 10px;border-radius:8px;background:var(--mint);color:var(--ink)}
+.tip{color:var(--mute);margin:10px 0 0;font-size:15px}
+.desk{position:relative;margin-top:16px;border-radius:16px;background:var(--bg);border:2px solid var(--line);outline:none;transition:border-color .2s}
+.desk:focus{border-color:var(--pink)}
+.text{font:400 clamp(19px,2.3vw,26px)/1.7 "DM Mono",monospace;height:calc(3 * 1.7em + 28px);overflow:hidden;padding:14px 18px;white-space:pre-wrap;overflow-wrap:anywhere;position:relative}
+.text span{border-radius:3px}
+.text .ok{color:var(--mute);opacity:.55}
+.text .fx{color:var(--bad);opacity:.8}
+.text .cur{background:var(--pink);color:#3a1a2c;box-shadow:0 3px 0 var(--rose)}
+.text .cur.err{background:var(--bad);color:#fff;box-shadow:none}
+.cover{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:16px;background:color-mix(in srgb,var(--bg) 82%,transparent);border-radius:14px;font-weight:600}
+.cover span{max-width:40ch}
+[hidden]{display:none!important}
+.touch{display:none;color:var(--rose);font-weight:700;margin:10px 0 0;font-size:15px}
+@media(pointer:coarse){.touch{display:block}}
+.live{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:12px;font-size:15px;color:var(--mute)}
+.live b{color:var(--ink);font-variant-numeric:tabular-nums}
+.prog{height:6px;border-radius:3px;background:var(--line);margin-top:10px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--rose);transition:width .15s}
+.kb{margin-top:18px;display:grid;gap:5px;user-select:none}
+.kb.blind .k{color:transparent}
+.kb.blind .k.on{color:transparent}
+.row{display:flex;gap:5px}
+.k{flex:1 1 0;height:clamp(28px,4.4vw,46px);border-radius:9px;display:flex;align-items:center;justify-content:center;font:500 clamp(11px,1.5vw,16px) "DM Mono",monospace;background:color-mix(in srgb,var(--fc) 22%,var(--keybg));border:1px solid color-mix(in srgb,var(--fc) 45%,var(--keybg));border-bottom-width:3px;transition:transform .08s,background .12s}
+.k.dim{opacity:.45}
+.k.home{box-shadow:inset 0 -6px 0 -4px var(--ink)}
+.k.on{background:var(--fc);color:#fff;transform:translateY(-2px);border-color:var(--fc)}
+.k.hit{background:var(--bad)!important;color:#fff}
+.k.heat{background:color-mix(in srgb,var(--bad) var(--h),var(--keybg))}
+.hands{display:flex;justify-content:center;gap:clamp(18px,6vw,80px);margin-top:20px}
+.hand{display:flex;align-items:flex-end;gap:6px}
+.fg{width:clamp(16px,2.6vw,26px);border-radius:14px 14px 6px 6px;background:color-mix(in srgb,var(--fc) 30%,var(--keybg));border:1px solid color-mix(in srgb,var(--fc) 60%,var(--keybg));transition:background .12s,transform .12s}
+.fg.on{background:var(--fc);transform:translateY(-6px)}
+.fname{text-align:center;margin-top:10px;font-weight:700;min-height:1.5em}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.btn{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:9px 16px;min-height:44px;font-weight:600}
+.btn:hover{border-color:var(--rose)}
+.btn.pri{background:var(--rose);border-color:var(--rose);color:#fff}
+.btn.pri:hover{filter:brightness(1.07)}
+.btn[aria-pressed=true]{background:var(--mint);border-color:var(--sage)}
+.res{padding:22px 18px}
+.res h3{font-size:24px}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(8em,1fr));gap:10px;margin:14px 0}
+.rgrid div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+.rgrid b{display:block;font:700 28px/1.1 "Playfair Display",serif}
+.rgrid span{font-size:13px;color:var(--mute)}
+.stars{color:var(--rose);font-size:26px;letter-spacing:4px}
+.side{display:grid;gap:24px}
+.plan{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
+.plan button{width:100%;text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:14px;padding:10px 14px;display:grid;gap:2px}
+.plan button:hover{border-color:var(--rose)}
+.plan small{color:var(--mute);font-size:13px}
+.plan .done{background:var(--mint);border-color:var(--sage)}
+.lessons{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:4px;max-height:520px;overflow:auto}
+.lessons button{width:100%;display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:8px;align-items:center;text-align:left;border:0;background:none;border-radius:10px;padding:7px 8px;min-height:40px}
+.lessons button:hover{background:var(--band)}
+.lessons .sel{background:var(--band)}
+.lessons .n{font-weight:800;color:var(--mute);font-size:14px}
+.lessons .s{color:var(--rose);white-space:nowrap;font-size:14px}
+.lessons .due{color:var(--sage);font-size:12px;font-weight:800}
+.progress{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;margin-top:24px}
+.cal{display:grid;grid-template-rows:repeat(7,1fr);grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;margin-top:14px}
+.cal i{aspect-ratio:1;border-radius:4px;background:var(--line)}
+.cal i.l1{background:var(--pink)}
+.cal i.l2{background:var(--rose)}
+.cal i.l3{background:var(--sage)}
+.cal i.today{outline:2px solid var(--ink);outline-offset:1px}
+.legend{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px;font-size:13px;color:var(--mute);align-items:center}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.weak{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:6px}
+.weak li{display:grid;grid-template-columns:2.2em minmax(0,1fr) 3.4em;gap:10px;align-items:center;font-size:14px}
+.weak .kk{font:500 16px "DM Mono",monospace;text-align:center;background:var(--band);border-radius:6px}
+.weak .bar{height:10px;border-radius:5px;background:var(--line);overflow:hidden}
+.weak .bar i{display:block;height:100%;background:var(--rose)}
+.weak .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.empty{color:var(--mute);margin-top:12px}
+.sync{font-size:13px;color:var(--mute);margin-top:10px}
+.rules{margin:12px 0 0;padding-left:1.1em;color:var(--mute)}
+.rules li{margin-bottom:4px}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}.progress{grid-template-columns:minmax(0,1fr)}.lessons{max-height:none}}
+@media(max-width:600px){.panel{padding:16px;border-radius:18px}.row{gap:3px}.kb{gap:3px}.k{border-radius:6px}.text{padding:10px 12px}}
+@media(prefers-reduced-motion:reduce){.k,.fg,.prog i{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="wrap"><div class="inner head">
+  <div><h1>Zehnfinger-Lehrgang</h1><p>Achtzehn Lektionen vom ersten F und J bis zu ganzen Sätzen. Täglich zehn Minuten, mit Wiederholungen genau dann, wenn sie wirken.</p></div>
+  <div class="kpis">
+    <div class="kpi"><b id="kStreak">0</b><span>Tage in Folge</span></div>
+    <div class="kpi"><b id="kToday">0 / 10</b><span>Minuten heute</span><div class="goalbar"><i id="kGoal"></i></div></div>
+    <div class="kpi"><b id="kBest">–</b><span>beste Anschläge/Min</span></div>
+  </div>
+</div></header>
+
+<main class="wrap"><div class="inner">
+  <div class="grid">
+    <section class="panel" aria-label="Übung">
+      <div class="lhead">
+        <div><div class="lnum" id="lNum">Lektion 1</div><h2 id="lTitle">Grundstellung</h2></div>
+        <div class="chips" id="lChips"></div>
+      </div>
+      <p class="tip" id="lTip"></p>
+      <p class="touch">Für den Lehrgang brauchst du eine echte Tastatur am Computer.</p>
+      <div class="desk" id="desk" tabindex="0" aria-label="Tippfeld. Hier klicken und lostippen.">
+        <div class="text" id="text"></div>
+        <div class="cover" id="cover"><span>Hier klicken und die Finger auf die Grundreihe legen. F und J haben kleine Erhebungen. Die erste Taste startet die Zeit.</span></div>
+      </div>
+      <div id="liveBox">
+        <div class="live"><span>Anschläge/Min <b id="vSpeed">0</b></span><span>Genauigkeit <b id="vAcc">100 %</b></span><span>Fehler <b id="vErr">0</b></span><span>Ziel <b id="vGoal"></b></span></div>
+        <div class="prog"><i id="vProg"></i></div>
+      </div>
+      <div class="kb" id="kb"></div>
+      <div class="hands" id="hands"></div>
+      <div class="fname" id="fname"></div>
+      <div class="tools">
+        <button class="btn" id="bRestart">Neu starten</button>
+        <button class="btn" id="bNewText">Neuer Text</button>
+        <button class="btn" id="bBlind" aria-pressed="false">Tastenbeschriftung aus</button>
+        <button class="btn" id="bHeat" aria-pressed="false">Fehlerkarte</button>
+      </div>
+    </section>
+
+    <aside class="side">
+      <section class="panel">
+        <h3>Dein Plan für heute</h3>
+        <ul class="plan" id="plan"></ul>
+        <p class="sync" id="sync">Fortschritt wird in diesem Browser gespeichert.</p>
+      </section>
+      <section class="panel">
+        <h3>Lektionen</h3>
+        <ul class="lessons" id="lessons"></ul>
+      </section>
+    </aside>
+  </div>
+
+  <div class="progress">
+    <section class="panel">
+      <h3>Übungstage, letzte zwölf Wochen</h3>
+      <div class="cal" id="cal"></div>
+      <div class="legend"><span><i style="background:var(--line)"></i>keine Übung</span><span><i style="background:var(--pink)"></i>unter 5 Min</span><span><i style="background:var(--rose)"></i>5 bis 9 Min</span><span><i style="background:var(--sage)"></i>Tagesziel erreicht</span></div>
+      <ul class="rules">
+        <li>Lieber täglich zehn Minuten als einmal pro Woche eine Stunde.</li>
+        <li>Genauigkeit vor Tempo: eine Lektion gilt ab 94 % Genauigkeit als bestanden.</li>
+        <li>Bestandene Lektionen kommen nach 1, 3, 7, 16 und 35 Tagen zur Wiederholung.</li>
+      </ul>
+    </section>
+    <section class="panel">
+      <h3>Tasten mit den meisten Fehlern</h3>
+      <ul class="weak" id="weak"></ul>
+    </section>
+  </div>
+</div></main>
+
+<script>
+{
+const LESSONS=[
+{t:'Grundstellung F und J',k:'fj',tip:'Zeigefinger auf F und J, die Erhebungen ertasten. Die Daumen ruhen auf der Leertaste.'},
+{t:'D und K',k:'dk',tip:'Die Mittelfinger tippen. Zeigefinger bleiben auf F und J liegen.'},
+{t:'S und L',k:'sl',tip:'Die Ringfinger tippen. Nur der tippende Finger bewegt sich.'},
+{t:'A und Ö',k:'aö',tip:'Die kleinen Finger. Jetzt liegt die ganze Grundreihe unter deinen Fingern.'},
+{t:'Grundreihe festigen',k:'',tip:'Alle Tasten der Grundreihe gemischt. Ruhiger Rhythmus vor Tempo.'},
+{t:'E und I',k:'ei',tip:'Mittelfinger nach oben, danach sofort zurück auf D und K.'},
+{t:'R und U',k:'ru',tip:'Zeigefinger gerade nach oben und wieder zurück.'},
+{t:'G und H',k:'gh',tip:'Zeigefinger zur Seite in die Mitte und zurück auf F und J.'},
+{t:'T und Z',k:'tz',tip:'Zeigefinger schräg nach oben in die Mitte.'},
+{t:'W und O',k:'wo',tip:'Die Ringfinger strecken sich nach oben.'},
+{t:'N und M',k:'nm',tip:'Der rechte Zeigefinger geht nach unten.'},
+{t:'C und Komma',k:'c,',tip:'Mittelfinger nach unten. Nach dem Komma folgt ein Leerschlag.'},
+{t:'V und B',k:'vb',tip:'Linker Zeigefinger nach unten, für B schräg in die Mitte.'},
+{t:'P und Punkt',k:'p.',tip:'P mit dem rechten kleinen Finger, den Punkt mit dem rechten Ringfinger.'},
+{t:'Q, Ü und Ä',k:'qüä',tip:'Die kleinen Finger strecken sich, alle anderen bleiben liegen.'},
+{t:'X, Y und Bindestrich',k:'xy-',tip:'Die letzten Tasten der untersten Reihe.'},
+{t:'Grossbuchstaben',k:'',shift:1,tip:'Umschalttaste immer mit der anderen Hand: für H drückt der linke kleine Finger Shift.'},
+{t:'Ganze Sätze',k:'',shift:1,sent:1,tip:'Alles zusammen. Gleichmässiger Rhythmus, der Blick bleibt auf dem Bildschirm.'}
+];
+const HOME='asdfjklö';
+const WORDS=('als das dass lass fall falls all kalk Saal Aal Fass Kasse Klasse Salsa dies lied fiel Eis Seil Kiel Seife lese Esel elf leise Feld See Fee Klee Kies las Idee sie die fies ade alle Lift Ski '+
+'der und ist ein eine nicht sich mit auf für dem den des als auch es an er so wie im was ich wir ihr du aus bei nach noch nur oder wenn aber vor zur zum bis über unter durch dann denn doch schon sehr mehr hier dort heute immer jetzt alles viel viele kein keine weil wird werden hat haben hatte sein sind war waren kann können muss soll will gut neu alt klein lang kurz hoch tief schnell langsam leicht schwer warm kalt hell dunkel ruhig laut gern ganz halb fast wieder selbst genau klar frei offen nah weit blau rot grün gelb weiss froh müde wach still fest fein lieb nett klug '+
+'Haus Hand Tag Jahr Zeit Welt Leben Kind Frau Mann Stadt Land Weg Arbeit Schule Wort Satz Buch Brief Tisch Stuhl Fenster Tür Garten Baum Blume Wasser Feuer Luft Erde Sonne Mond Stern Himmel Wolke Regen Schnee Winter Sommer Herbst Morgen Abend Nacht Woche Monat Stunde Minute Freund Familie Vater Mutter Bruder Schwester Lehrer Kurs Taste Finger Tastatur Maus Text Zeile Seite Fehler Ziel Übung Pause Rhythmus Geduld Erfolg Frage Antwort Name Zahl Farbe Musik Bild Film Spiel Ball Rad Auto Zug Bahn Bus Brot Milch Kaffee Tee Apfel Salat Suppe Käse Butter Honig Zucker Salz Berg Fluss Meer Insel Wald Dorf Platz Markt Laden Geld Preis Hund Katze Vogel Fisch Pferd Kuh Jacke Rose Herz Lied Kuss Quelle Qualität Taxi Text Yoga Hobby '+
+'lesen schreiben tippen lernen üben gehen kommen sehen sagen machen geben nehmen finden denken halten lassen stehen liegen sitzen laufen fahren spielen arbeiten wohnen kaufen kochen essen trinken schlafen helfen fragen hören rufen suchen zeigen bringen bleiben legen stellen danken lachen singen tanzen malen rechnen planen wählen zählen ändern quer bequem extra').split(' ');
+const SENT=['Übung macht den Meister.','Der Weg ist das Ziel.','Wer langsam tippt, tippt am Ende schneller.','Die Finger bleiben auf der Grundreihe liegen.','Heute lerne ich jeden Tag ein wenig mehr.','Ein kurzer Blick auf den Bildschirm genügt.','Im Sommer fahren wir gern an den See.','Mit Geduld und Rhythmus kommt der Erfolg von selbst.','Der kleine Hund spielt im Garten mit dem Ball.','Nach der Arbeit trinke ich einen Tee.','Morgen schreibe ich einen langen Brief an meine Freundin.','Wer jeden Tag zehn Minuten übt, vergisst es nie wieder.','Die Sonne scheint, und die Vögel singen im Wald.','Jede Taste hat ihren festen Finger.','Quer über den Platz läuft eine Katze.','Am Abend ist es still und ruhig im Dorf.'];
+const FNAME=['Linker kleiner Finger','Linker Ringfinger','Linker Mittelfinger','Linker Zeigefinger','Daumen','Daumen','Rechter Zeigefinger','Rechter Mittelfinger','Rechter Ringfinger','Rechter kleiner Finger'];
+const ROWS=[
+[['^',0,1,1],['1',0,1,1],['2',1,1,1],['3',2,1,1],['4',3,1,1],['5',3,1,1],['6',6,1,1],['7',6,1,1],['8',7,1,1],['9',8,1,1],['0',9,1,1],['',9,1,1],['',9,1,1],['⌫',9,2,1]],
+[['Tab',0,1.5,1],['q',0],['w',1],['e',2],['r',3],['t',3],['z',6],['u',6],['i',7],['o',8],['p',9],['ü',9],['',9,1,1],['',9,1.5,1]],
+[['',0,1.75,1],['a',0],['s',1],['d',2],['f',3],['g',3],['h',6],['j',6],['k',7],['l',8],['ö',9],['ä',9],['',9,1,1],['↵',9,1.25,1]],
+[['⇧',0,1.25,0,'shl'],['<',0,1,1],['y',0],['x',1],['c',2],['v',3],['b',3],['n',6],['m',6],[',',7],['.',8],['-',9],['⇧',9,2.75,0,'shr']],
+[['',4,4,1],['',4,7,0,' '],['',5,4,1]]];
+const FIN={},KEYEL={};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const dayKey=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const addDays=(n)=>{const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+n);return dayKey(d)};
+const target=i=>i<5?60:i<10?80:i<15?100:120;
+
+/* ---------- state ---------- */
+const blank=()=>({v:1,lessons:{},keys:{},days:{},cur:0,blind:false,updated:0});
+let S=blank();
+try{const raw=localStorage.getItem('zfl-state');if(raw)S=Object.assign(blank(),JSON.parse(raw))}catch(e){}
+let dbRef=null,saveT=null,writing=Promise.resolve();
+function save(){
+  S.updated=Date.now();
+  try{localStorage.setItem('zfl-state',JSON.stringify(S))}catch(e){}
+  if(!dbRef)return;
+  clearTimeout(saveT);
+  saveT=setTimeout(()=>{const data=JSON.parse(JSON.stringify(S));writing=writing.then(()=>dbRef.set(data)).catch(()=>{$('sync').textContent='Speichern im Konto gerade nicht möglich, dieser Browser behält den Stand.'})},1200);
+}
+(async()=>{
+  try{
+    const c=window.claude;if(!c||!c.use)return;
+    const [db,user]=await Promise.all([c.use('db'),c.use('user')]);
+    if(!db||!user)return;
+    const id=await user.id();if(!id)return;
+    dbRef=db.collection('data/users/'+id).doc('progress');
+    const snap=await dbRef.get();
+    const d=snap.exists?snap.data():null;
+    if(d&&(d.updated||0)>(S.updated||0)){S=Object.assign(blank(),d);if(!run.started)loadLesson(S.cur);renderAll()}
+    else if(S.updated)save();
+    $('sync').textContent='Fortschritt wird in deinem Konto gespeichert und folgt dir auf jedes Gerät.';
+  }catch(e){}
+})();
+
+/* ---------- keyboard + hands ---------- */
+function buildKb(){
+  $('kb').innerHTML=ROWS.map(r=>'<div class="row">'+r.map(([l,f,w,dim,id])=>{
+    const key=id||l;
+    return '<div class="k'+(dim?' dim':'')+((l==='f'||l==='j')?' home':'')+'" data-k="'+esc(key)+'" style="flex-grow:'+(w||1)+';--fc:var(--f'+f+')">'+esc(l==='ß'?l:l.toUpperCase())+'</div>'}).join('')+'</div>').join('');
+  ROWS.flat().forEach(([l,f,w,dim,id])=>{const key=id||l;if(key&&!dim)FIN[key]=f});
+  document.querySelectorAll('.k').forEach(el=>{if(el.dataset.k)KEYEL[el.dataset.k]=el});
+  const H=[46,60,68,58,34],hand=(idx,hs)=>'<div class="hand">'+idx.map((f,i)=>'<div class="fg" data-f="'+f+'" style="height:'+hs[i]+'px;--fc:var(--f'+f+')'+(f===4||f===5?';margin-bottom:-10px':'')+'"></div>').join('')+'</div>';
+  $('hands').innerHTML=hand([0,1,2,3,4],H)+hand([5,6,7,8,9],[...H].reverse());
+}
+function keysFor(ch){
+  if(ch===' ')return{keys:[' '],f:[4,5]};
+  const low=ch.toLowerCase(),f=FIN[low];
+  if(f===undefined)return{keys:[],f:[]};
+  if(ch!==low){const sh=f<=4?'shr':'shl';return{keys:[low,sh],f:[f,f<=4?9:0]}}
+  return{keys:[low],f:[f]};
+}
+function showNext(){
+  document.querySelectorAll('.k.on,.fg.on').forEach(e=>e.classList.remove('on'));
+  const ch=run.text[run.pos];
+  if(ch===undefined||run.done){$('fname').textContent='';return}
+  const {keys,f}=keysFor(ch);
+  keys.forEach(k=>KEYEL[k]&&KEYEL[k].classList.add('on'));
+  f.forEach(x=>{const el=document.querySelector('.fg[data-f="'+x+'"]');el&&el.classList.add('on')});
+  $('fname').textContent=ch===' '?'Daumen, Leertaste':f.length>1?FNAME[f[0]]+', Umschalttaste: '+FNAME[f[1]]:FNAME[f[0]];
+}
+
+/* ---------- text generation ---------- */
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+function allowedFor(i){let s='';for(let j=0;j<=i;j++)s+=LESSONS[j].k;return new Set(s)}
+function genText(i,mode){
+  const L=LESSONS[i],al=allowedFor(i),shift=!!L.shift;
+  if(L.sent){const pool=[...SENT].sort(()=>Math.random()-.5);let t='';for(const s of pool){if(t.length>170)break;t+=(t?' ':'')+s}return t}
+  const fits=w=>[...w.toLowerCase()].every(c=>al.has(c));
+  let pool=[...new Set(WORDS.filter(fits).map(w=>shift?w:w.toLowerCase()))];
+  const newL=[...L.k].filter(c=>/\p{L}/u.test(c));
+  const parts=[];
+  if(mode==='weak'){
+    const w=c=>{const s=S.keys[c];return s?(s[1]+.2)/(s[0]+4):0};
+    pool=pool.map(x=>[x,[...x.toLowerCase()].reduce((a,c)=>a+w(c),0)/Math.sqrt(x.length)+Math.random()*.05]).sort((a,b)=>b[1]-a[1]).slice(0,30).map(x=>x[0]);
+  }else if(newL.length){
+    const base=[...al].filter(c=>/\p{L}/u.test(c));
+    newL.forEach(c=>parts.push(c+c+c));
+    for(let g=0;g<6;g++){let s=rnd(newL);const n=3+Math.floor(Math.random()*2);while(s.length<n)s+=Math.random()<.5?rnd(newL):rnd(base);parts.push([...s].sort(()=>Math.random()-.5).join(''))}
+  }
+  const focus=pool.filter(w=>newL.some(c=>w.toLowerCase().includes(c)));
+  const limit=parts.length?170:160;
+  if(pool.length<4){const b=[...al].filter(c=>/\p{L}/u.test(c));while(parts.join(' ').length<limit){let s='';const n=2+Math.floor(Math.random()*4);for(let k=0;k<n;k++)s+=rnd(b);parts.push(s)}}
+  else while(parts.join(' ').length<limit)parts.push(focus.length&&Math.random()<.65?rnd(focus):rnd(pool));
+  const out=[];let since=0;
+  parts.forEach((w,n)=>{
+    if(al.has('-')&&n>0&&Math.random()<.05&&out.length){out[out.length-1]+='-'+w;return}
+    if(shift&&since===0)w=w[0].toUpperCase()+w.slice(1);
+    since++;
+    if(al.has('.')&&since>4&&Math.random()<.3){w+='.';since=0}
+    else if(al.has(',')&&since>1&&Math.random()<.15)w+=',';
+    out.push(w);
+  });
+  let t=out.join(' ');
+  if(al.has('.')&&!/[.]$/.test(t))t=t.replace(/,$/,'')+'.';
+  return t;
+}
+
+/* ---------- typing run ---------- */
+let run={};
+function loadLesson(i,mode){
+  S.cur=i;
+  run={lesson:i,mode:mode||'lesson',text:genText(i,mode),pos:0,errs:0,errAt:new Set(),errKeys:{},started:false,last:0,active:0,done:false};
+  const L=LESSONS[i];
+  $('lNum').textContent=mode==='weak'?'Schwachstellen-Training':'Lektion '+(i+1)+' von '+LESSONS.length;
+  $('lTitle').textContent=mode==='weak'?'Deine Problemtasten':L.t;
+  $('lTip').textContent=mode==='weak'?'Wörter mit den Tasten, bei denen du am häufigsten danebenliegst.':L.tip;
+  const ch=mode==='weak'?weakList().slice(0,5).map(x=>x[0]):L.shift?['Shift']:L.k?[...L.k]:[...HOME];
+  $('lChips').innerHTML=ch.map(c=>'<span class="chip">'+esc(c==='Shift'?'⇧ Shift':c.toUpperCase())+'</span>').join('');
+  $('vGoal').textContent=target(i)+' A/Min';
+  renderText();renderLive();showNext();renderLessons();
+}
+function renderText(){
+  if(run.done)return;
+  const t=run.text;
+  $('text').innerHTML=[...t].map((c,n)=>'<span class="'+(n<run.pos?(run.errAt.has(n)?'fx':'ok'):n===run.pos?'cur':'')+'">'+esc(c)+'</span>').join('');
+  scrollCur();
+}
+function scrollCur(){const box=$('text'),cur=box.querySelector('.cur');if(!cur)return;const lh=parseFloat(getComputedStyle(box).lineHeight)||40;box.scrollTop=Math.max(0,cur.offsetTop-14-lh)}
+function stats(){const min=Math.max(run.active,1)/60000;const typed=run.pos;return{speed:run.active?Math.round(typed/min):0,acc:typed+run.errs?Math.round(1000*typed/(typed+run.errs))/10:100}}
+function renderLive(){const s=stats();$('vSpeed').textContent=s.speed;$('vAcc').textContent=s.acc.toLocaleString('de-CH')+' %';$('vErr').textContent=run.errs;$('vProg').style.width=(100*run.pos/run.text.length)+'%'}
+function keyStat(c,err){const k=c.toLowerCase();if(!/\S/.test(k))return;const s=S.keys[k]||(S.keys[k]=[0,0]);err?s[1]++:s[0]++}
+function onKey(e){
+  if(run.done){if(e.key==='Enter'){e.preventDefault();nextAfter()}return}
+  if(e.ctrlKey||e.metaKey||e.altKey&&!e.key||e.key.length!==1){if(e.key==='Tab')return;if(e.key==='Backspace')e.preventDefault();return}
+  e.preventDefault();
+  const now=performance.now();
+  if(!run.started){run.started=true;run.last=now}
+  run.active+=Math.min(now-run.last,3000);run.last=now;
+  const want=run.text[run.pos],cur=$('text').querySelectorAll('span')[run.pos];
+  if(e.key===want){
+    keyStat(want,false);run.pos++;
+    if(cur){cur.className=run.errAt.has(run.pos-1)?'fx':'ok';const nx=cur.nextElementSibling;if(nx)nx.className='cur'}
+    scrollCur();
+    if(run.pos>=run.text.length)finish();
+  }else{
+    run.errs++;
+    if(!run.errAt.has(run.pos)){run.errAt.add(run.pos);keyStat(want,true);run.errKeys[want.toLowerCase()]=(run.errKeys[want.toLowerCase()]||0)+1}
+    if(cur)cur.className='cur err';
+    const k=KEYEL[e.key.toLowerCase()];if(k){k.classList.add('hit');setTimeout(()=>k.classList.remove('hit'),180)}
+  }
+  renderLive();showNext();
+}
+function finish(){
+  run.done=true;showNext();
+  const s=stats(),i=run.lesson,tg=target(i),pass=s.acc>=94&&s.speed>=tg;
+  const stars=!pass?0:(s.acc>=99&&s.speed>=tg*1.4)?3:(s.acc>=97&&s.speed>=tg*1.2)?2:1;
+  const today=dayKey();
+  S.days[today]=(S.days[today]||0)+Math.round(run.active/1000);
+  let msg='';
+  if(run.mode==='lesson'){
+    const r=S.lessons[i]||(S.lessons[i]={stars:0,speed:0,acc:0,reps:0,due:'',last:'',runs:0});
+    r.runs++;
+    const wasDue=r.due&&r.due<=today;
+    if(pass){
+      if(r.last!==today||!r.reps){r.reps=Math.min((r.reps||0)+1,5)}
+      r.due=addDays([1,3,7,16,35][r.reps-1]);
+      r.stars=Math.max(r.stars,stars);r.speed=Math.max(r.speed,s.speed);r.acc=Math.max(r.acc,s.acc);
+      msg='Bestanden. Nächste Wiederholung am '+new Date(r.due+'T12:00').toLocaleDateString('de-CH',{weekday:'long',day:'numeric',month:'long'})+'.';
+    }else{
+      if(wasDue)r.reps=Math.max(0,(r.reps||0)-2);
+      msg=s.acc<94?'Noch nicht bestanden: Genauigkeit unter 94 %. Etwas langsamer tippen hilft.':'Genauigkeit stimmt. Für das Ziel noch etwas zügiger, '+tg+' A/Min.';
+    }
+    r.last=today;
+  }else msg='Schwachstellen-Training gespeichert.';
+  save();
+  const errs=Object.entries(run.errKeys).sort((a,b)=>b[1]-a[1]).slice(0,6);
+  $('text').innerHTML='<div class="res"><h3>'+(run.mode==='weak'?'Training beendet':pass?'Schön gemacht':'Fast geschafft')+'</h3>'+(run.mode==='lesson'?'<div class="stars" aria-label="'+stars+' von 3 Sternen">'+'★'.repeat(stars)+'<span style="opacity:.3">'+'★'.repeat(3-stars)+'</span></div>':'')+
+   '<div class="rgrid"><div><b>'+s.speed+'</b><span>Anschläge/Min</span></div><div><b>'+s.acc.toLocaleString('de-CH')+' %</b><span>Genauigkeit</span></div><div><b>'+Math.round(run.active/1000)+' s</b><span>Übungszeit</span></div></div>'+
+   '<p style="margin:0 0 8px">'+esc(msg)+'</p>'+(errs.length?'<p style="margin:0 0 14px;color:var(--mute)">Fehler bei: '+errs.map(([k,n])=>esc(k===' '?'Leertaste':k.toUpperCase())+' ('+n+')').join(', ')+'</p>':'<p style="margin:0 0 14px;color:var(--mute)">Ganz ohne Fehler.</p>')+
+   '<div class="tools" style="margin:0"><button class="btn pri" id="rNext">'+(pass&&run.mode==='lesson'&&i<LESSONS.length-1?'Weiter zu Lektion '+(i+2):'Nochmal üben')+'</button><button class="btn" id="rAgain">Gleiche Lektion, neuer Text</button></div></div>';
+  $('text').style.height='auto';$('text').scrollTop=0;
+  $('rNext').onclick=nextAfter;$('rAgain').onclick=()=>{startFresh(run.lesson,run.mode)};
+  renderAll();
+}
+function nextAfter(){const i=run.lesson,pass=S.lessons[i]&&S.lessons[i].last===dayKey()&&S.lessons[i].stars>0;startFresh(run.mode==='lesson'&&pass&&i<LESSONS.length-1?i+1:i,run.mode==='weak'?'weak':undefined)}
+function startFresh(i,mode){$('text').style.height='';loadLesson(i,mode);save();$('desk').focus()}
+
+/* ---------- side + progress ---------- */
+function firstOpen(){for(let i=0;i<LESSONS.length;i++)if(!(S.lessons[i]&&S.lessons[i].stars))return i;return LESSONS.length-1}
+function dueList(){const t=dayKey();return Object.entries(S.lessons).filter(([,r])=>r.stars&&r.due&&r.due<=t).sort((a,b)=>a[1].due<b[1].due?-1:1).map(([i])=>+i)}
+function weakList(){return Object.entries(S.keys).filter(([,s])=>s[0]+s[1]>=8&&s[1]>0).map(([k,s])=>[k,s[1]/(s[0]+s[1]),s[1]]).sort((a,b)=>b[1]-a[1])}
+function renderAll(){
+  const t=dayKey(),secs=S.days[t]||0,min=Math.floor(secs/60);
+  $('kToday').textContent=min+' / 10';$('kGoal').style.width=Math.min(100,secs/6)+'%';
+  let streak=0;for(let n=(secs?0:-1);;n--){if(S.days[addDays(n)])streak++;else break}
+  $('kStreak').textContent=streak;
+  const best=Math.max(0,...Object.values(S.lessons).map(r=>r.speed||0));$('kBest').textContent=best||'–';
+  const due=dueList(),open=firstOpen(),weak=weakList(),items=[];
+  if(due.length)items.push({a:'r',i:due[0],h:'Wiederholung: '+LESSONS[due[0]].t,s:due.length>1?due.length+' Lektionen sind fällig, die älteste zuerst.':'Heute fällig, damit es sitzen bleibt.'});
+  else items.push({done:1,h:'Keine Wiederholung fällig',s:'Alles, was du gelernt hast, ist frisch.'});
+  items.push(S.lessons[LESSONS.length-1]&&S.lessons[LESSONS.length-1].stars&&open===LESSONS.length-1?{a:'l',i:open,h:'Ganze Sätze für Tempo',s:'Lehrgang abgeschlossen. Jetzt geht es um Rhythmus.'}:{a:'l',i:open,h:'Neu: Lektion '+(open+1)+', '+LESSONS[open].t,s:'Ziel '+target(open)+' Anschläge/Min bei 94 % Genauigkeit.'});
+  if(weak.length&&open>=4)items.push({a:'w',i:Math.max(0,open-1),h:'Schwachstellen: '+weak.slice(0,3).map(x=>x[0].toUpperCase()).join(', '),s:'Ein Durchgang mit deinen Problemtasten.'});
+  else items.push({done:secs>=600,h:secs>=600?'Tagesziel erreicht':'Noch '+Math.max(1,10-min)+' Minuten bis zum Tagesziel',s:'Das Schwachstellen-Training öffnet sich ab Lektion 5.'});
+  $('plan').innerHTML=items.map((x,n)=>'<li><button class="'+(x.done?'done':'')+'" data-n="'+n+'"'+(x.a?'':' disabled')+'><span><b>'+esc(x.h)+'</b></span><small>'+esc(x.s)+'</small></button></li>').join('');
+  $('plan').querySelectorAll('button').forEach(b=>{const x=items[+b.dataset.n];if(x.a)b.onclick=()=>startFresh(x.i,x.a==='w'?'weak':undefined)});
+  renderLessons();
+  const cells=[],today=new Date();const dow=(today.getDay()+6)%7;
+  for(let n=-(77+dow);n<=6-dow;n++){const k=addDays(n),m=(S.days[k]||0)/60;cells.push('<i class="'+(n>0?'" style="visibility:hidden':(m>=10?'l3':m>=5?'l2':m>0?'l1':''))+(n===0?' today':'')+'" title="'+k+': '+Math.round(m)+' Min"></i>')}
+  $('cal').innerHTML=cells.join('');
+  $('weak').innerHTML=weak.length?weak.slice(0,8).map(([k,r,n])=>'<li><span class="kk">'+esc(k.toUpperCase())+'</span><span class="bar"><i style="width:'+Math.min(100,r*400)+'%"></i></span><span class="v">'+Math.round(r*100)+' %</span></li>').join(''):'<li class="empty" style="display:block">Sobald du ein paar Lektionen getippt hast, erscheinen hier die Tasten, bei denen du am häufigsten danebenliegst.</li>';
+  if(heat)paintHeat();
+}
+function renderLessons(){
+  const t=dayKey();
+  $('lessons').innerHTML=LESSONS.map((L,i)=>{const r=S.lessons[i]||{};const due=r.stars&&r.due&&r.due<=t;
+    return '<li><button class="'+(i===run.lesson&&run.mode==='lesson'?'sel':'')+'" data-i="'+i+'"><span class="n">'+(i+1)+'</span><span>'+esc(L.t)+(due?' <span class="due">fällig</span>':'')+'</span><span class="s">'+(r.stars?'★'.repeat(r.stars):'')+'</span></button></li>'}).join('');
+  $('lessons').querySelectorAll('button').forEach(b=>b.onclick=()=>startFresh(+b.dataset.i));
+}
+let heat=false;
+function paintHeat(){Object.entries(KEYEL).forEach(([k,el])=>{const s=S.keys[k];el.classList.toggle('heat',heat);el.style.setProperty('--h',heat&&s?Math.min(90,Math.round(300*s[1]/(s[0]+s[1]))) +'%':'0%')})}
+
+/* ---------- wiring ---------- */
+buildKb();
+const desk=$('desk');
+desk.addEventListener('keydown',onKey);
+desk.addEventListener('focus',()=>{$('cover').hidden=true});
+desk.addEventListener('blur',()=>{$('cover').hidden=run.done||false});
+desk.addEventListener('click',()=>desk.focus());
+$('bRestart').onclick=()=>{run.text&&(()=>{const t=run.text;startFresh(run.lesson,run.mode==='weak'?'weak':undefined);run.text=t;renderText();showNext()})()};
+$('bNewText').onclick=()=>startFresh(run.lesson,run.mode==='weak'?'weak':undefined);
+const setBlind=()=>{$('kb').classList.toggle('blind',S.blind);$('bBlind').setAttribute('aria-pressed',S.blind)};
+$('bBlind').onclick=()=>{S.blind=!S.blind;setBlind();save();desk.focus()};
+$('bHeat').onclick=()=>{heat=!heat;$('bHeat').setAttribute('aria-pressed',heat);paintHeat()};
+setBlind();
+loadLesson(S.cur||firstOpen());
+renderAll();
+}
+</script>
+</body>
+</html>
