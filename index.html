@@ -680,7 +680,7 @@ function endGame(){
   const best=score>S.gameBest;if(best)S.gameBest=score;
   addXp(Math.round(score/20),lines,'Spielpunkte');dailyGoal(lines);
   const got=checkBadges(null);save();
-  G=null;showChar(undefined);
+  G=null;run.done=true;showChar(undefined);
   if(best||got.length){petals(30);chime(true)}
   if(level(S.xp)>lv0)toast('Level '+(level(S.xp)+1)+' erreicht: '+LEVELS[level(S.xp)][1]);else if(got.length)toast('Neues Abzeichen: '+got.join(', '));
   $('arena').innerHTML='<div class="res"><h3>'+(best?'Neuer Bestwert':'Spiel vorbei')+'</h3><div class="rgrid"><div><b>'+score+'</b><span>Punkte</span></div><div><b>'+caught+'</b><span>Wörter gefangen</span></div><div><b>'+S.gameBest+'</b><span>Bestwert</span></div></div><ul class="xp">'+lines.map(l=>'<li>'+esc(l)+'</li>').join('')+got.map(g=>'<li class="badge">Abzeichen: '+esc(g)+'</li>').join('')+'</ul><div class="tools" style="margin:0"><button class="btn pri" id="gAgain">Nochmal spielen</button><button class="btn" id="gBack">Zurück zum Lehrgang</button></div></div>';
@@ -754,7 +754,7 @@ buildKb();
 const desk=$('desk');
 desk.addEventListener('keydown',onKey);
 desk.addEventListener('focus',()=>{$('cover').hidden=true});
-desk.addEventListener('blur',()=>{if(G&&G.started){$('cover').hidden=true;return}$('cover').hidden=!!run.done});
+desk.addEventListener('blur',e=>{if(G&&G.started||run.done||(e.relatedTarget&&desk.contains(e.relatedTarget))){$('cover').hidden=true;return}$('cover').hidden=false});
 desk.addEventListener('click',()=>desk.focus());
 $('bRestart').onclick=()=>{if(run.mode==='game'){startGame();desk.focus();return}const t=run.text;startFresh(run.lesson,run.mode==='weak'?'weak':undefined);run.text=t;renderText();showNext()};
 $('bNewText').onclick=()=>{if(run.mode==='game'){startGame();desk.focus();return}startFresh(run.lesson,run.mode==='weak'?'weak':undefined)};
