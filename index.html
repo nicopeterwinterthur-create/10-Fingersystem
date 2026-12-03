@@ -458,14 +458,14 @@ function genWeak(targets){
   const TL=targets.filter(c=>/\p{L}/u.test(c)),TP=targets.filter(c=>',.-'.includes(c));
   const pool=[...new Set(WORDS.map(w=>w.toLowerCase()).filter(w=>[...w].every(c=>al.has(c))))];
   const letters=[...al].filter(c=>/\p{L}/u.test(c)),parts=[];
-  TL.forEach(k=>{parts.push(k+k+k);parts.push(k+rnd(letters)+k);parts.push(rnd(letters)+k+rnd(letters)+k)});
-  let n=0,last='';
-  while(parts.join(' ').length<180){
-    if(!TL.length){parts.push(rnd(pool));continue}
-    const k=TL[n++%TL.length],cand=pool.filter(w=>w.includes(k)&&w!==last);
-    const w=cand.length?rnd(cand):k+rnd(letters)+k+rnd(letters);
-    parts.push(w);last=w;
-  }
+  const dens=w=>[...w].filter(c=>TL.includes(c)).length/w.length;
+  let cand=pool.filter(w=>TL.some(k=>w.includes(k))).sort((x,y)=>dens(y)-dens(x)||Math.random()-.5);
+  cand=cand.slice(0,Math.max(10,Math.ceil(cand.length*.35)));
+  const used={},pickWord=k=>{const c=cand.filter(w=>w.includes(k)&&(used[w]||0)<2);if(!c.length)return null;const w=rnd(c.slice(0,6));used[w]=(used[w]||0)+1;return w};
+  const drill=()=>{const src=TL.length>1?TL:[TL[0],TL[0],rnd(letters)];let d='';const n=3+Math.floor(Math.random()*2);while(d.length<n){const c=rnd(src);if(d.length&&c===d[d.length-1]&&Math.random()<.6)continue;d+=c}return d};
+  if(TL.length){TL.forEach(k=>parts.push(k+k+k));let n=0;
+    while(parts.join(' ').length<180){const k=TL[n%TL.length];parts.push(n%2?drill():(pickWord(k)||drill()));n++}}
+  else while(parts.join(' ').length<180)parts.push(rnd(pool));
   const out=[];
   parts.forEach((w,i)=>{
     if(TP.includes('-')&&i%3===2&&out.length){out[out.length-1]+='-'+w;return}

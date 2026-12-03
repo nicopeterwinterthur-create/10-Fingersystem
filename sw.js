@@ -1,5 +1,5 @@
 // Offline-Cache für den Zehnfinger-Lehrgang. Bei Änderungen VERSION erhöhen.
-const VERSION = 'zfl-v5';
+const VERSION = 'zfl-v6';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
