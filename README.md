@@ -28,7 +28,7 @@ Online: https://nicopeterwinterthur-create.github.io/10-Fingersystem/ (GitHub Pa
 - **Genauigkeit vor Tempo**: Bei einem Fehler geht es erst mit der richtigen Taste weiter. Bestanden ist eine Lektion erst ab 94 % Genauigkeit, die Tempoziele steigen langsam (40 bis 120 Anschläge/Min).
 - **Sofortige Korrektur**: Wörter mit Fehlern kommen am Ende jeder Lektion in einer Korrekturrunde noch zweimal.
 - **Verteilte Wiederholung**: bestandene Lektionen kommen nach 1, 3, 7, 16 und 35 Tagen wieder. Im Tastengarten welken Blumen, wenn eine Wiederholung verpasst wird.
-- **Gezieltes Üben**: Fehler werden pro Taste gezählt (ältere Daten zählen weniger), das Schwachstellen-Training nutzt Wörter mit genau diesen Tasten.
+- **Gezieltes Üben**: Fehler werden pro Taste gezählt (ab 10 Anschlägen, ältere Daten zählen weniger). Liste, Fehlerkarte und Schwachstellen-Training nutzen dieselben Daten: trainiert werden immer die drei Tasten mit der höchsten Fehlerquote, jedes Wort enthält mindestens eine davon, und die Auswertung zeigt die Quote vorher und nachher.
 - **Rhythmus**: Neben Tempo und Genauigkeit wird gemessen, wie gleichmässig getippt wird.
 - **Blindschreiben**: ab Lektion 9 Hinweis, die Tastenbeschriftung auszublenden
 - **Gesund üben**: Haltungs-Checkliste beim ersten Start, Tagesziel 10 Minuten, Pausenhinweis ab 20 Minuten
